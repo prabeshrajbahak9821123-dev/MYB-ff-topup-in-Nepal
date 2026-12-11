@@ -26,6 +26,8 @@ button{padding:15px;border:0;border-radius:10px;background:#08bdf5;color:#07111b
 .info{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .info div{background:#202638;padding:14px 5px;text-align:center;border-radius:12px;font-size:12px}
 .yellow{background:#ffca05;color:#111}
+.whatsapp-btn{display:block;padding:15px;border-radius:10px;background:#25D366;color:#fff;font-weight:bold;text-decoration:none;margin-top:12px;font-size:16px}
+.notice-box{background:#102b3b;border:1px solid #35c9a2;border-radius:12px;padding:12px;margin-top:14px;color:#e6fff7;font-size:14px;line-height:1.6}
 #result{color:#38dca5}
 #qrBox{display:none;text-align:center;border:2px solid #35c9a2}
 footer{text-align:center;color:#888;padding:25px}
@@ -69,7 +71,7 @@ footer{text-align:center;color:#888;padding:25px}
 <p id="result"></p>
 </div>
 
-<!-- BUY NOW thiche pachhi matra dekhine QR Card -->
+<!-- BUY NOW thiche pachhi matra dekhine QR & WhatsApp Card -->
 <div class="card" id="qrBox">
   <h2>💚 eSewa Payment</h2>
   <p>Amount to Pay: <b id="qrAmount">Rs. 33</b></p>
@@ -80,9 +82,16 @@ footer{text-align:center;color:#888;padding:25px}
        style="width:250px;max-width:100%;border-radius:12px">
 
   <h3>Prabesh Rajbahak</h3>
-  <p>eSewa Number: 9824291003</p>
+  <p>eSewa / WhatsApp Number: <b>9824291003</b></p>
 
-  <p>Payment गरेपछि screenshot पठाउनुहोस्।</p>
+  <div class="notice-box">
+    📸 <b>Payment गरेपछि QR payment को screenshot WhatsApp (9824291003) मा पठाउनुहोस्।</b><br>
+    ⏳ <b>At least wait for 24 hours. Thank you!</b>
+  </div>
+
+  <a id="waLink" class="whatsapp-btn" href="https://wa.me/9779824291003" target="_blank">
+    📲 Send Payment Screenshot on WhatsApp
+  </a>
 </div>
 
 <div class="card">
@@ -162,9 +171,13 @@ price:selected[1]
 
 orders.push(order);
 localStorage.setItem("mybOrders",JSON.stringify(orders));
-document.getElementById("result").innerText="Order saved! Please scan the QR below to pay.";
+document.getElementById("result").innerText="Order saved! Payment garepachhi screenshot WhatsApp ma pathaunuhola. At least wait for 24 hours. Thank you!";
 
 document.getElementById("qrAmount").innerText="Rs. "+selected[1];
+
+let msg=`Hello MYB FF TOPUP! Maile payment gareko chhu.%0AOrder ID: #${order.id}%0APackage: ${selected[0]}%0AAmount: Rs. ${selected[1]}%0APlayer ID: ${player}%0APhone: ${phone}`;
+document.getElementById("waLink").href=`https://wa.me/9779824291003?text=${msg}`;
+
 let qrBox=document.getElementById("qrBox");
 qrBox.style.display="block";
 qrBox.scrollIntoView({behavior:"smooth",block:"center"});
@@ -175,7 +188,7 @@ showOrders();
 function showOrders(){
 document.getElementById("total").innerText=orders.length;
 document.getElementById("history").innerHTML=
-orders.map(o=>`<p>#${o.id}<br>${o.pack} - Rs.${o.price}<br>Player: ${o.player}<br>Pending (Demo)</p>`).join("")||"No orders yet.";
+orders.map(o=>`<p>#${o.id}<br>${o.pack} - Rs.${o.price}<br>Player: ${o.player}<br>Pending (At least wait for 24 hours)</p>`).join("")||"No orders yet.";
 document.getElementById("admin").innerHTML=
 orders.map(o=>`<p>${o.pack} | Rs.${o.price}<br>Player ID: ${o.player}<br>Phone: ${o.phone}</p>`).join("");
 }
