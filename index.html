@@ -1,1 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MYB FF TOPUP Nepal</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0e19;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px;background:#151a29;text-align:center;border-bottom:2px solid #08bdf5}
+header h1{color:#08c5ff;margin:5px}
+header p{color:#aaa;margin:5px}
+.container{max-width:650px;margin:auto;padding:15px}
+.card{background:#171c2b;border:1px solid #30384b;border-radius:20px;padding:17px;margin:16px 0}
+h2{font-size:21px;color:#08c5ff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.item{background:#151a27;border:1px solid #303849;border-radius:17px;padding:13px 9px;cursor:pointer;min-height:112px}
+.item.active{border:2px solid #09bdf3;background:#102b3b}
+.item b{display:block;color:#13bdf5;margin-top:12px;font-size:17px}
+.item small{color:#35c9a2}
+.old{text-decoration:line-through;color:#888;font-size:12px}
+input,select{width:100%;padding:15px;margin:9px 0;background:#0d1321;border:1px solid #384258;border-radius:10px;color:white}
+button{padding:15px;border:0;border-radius:10px;background:#08bdf5;color:#07111b;font-weight:bold;width:100%;margin-top:10px;font-size:16px}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.info div{background:#202638;padding:14px 5px;text-align:center;border-radius:12px;font-size:12px}
+.yellow{background:#ffca05;color:#111}
+#result{color:#38dca5}
+footer{text-align:center;color:#888;padding:25px}
+</style>
+</head>
+<body>
 
+<header>
+<h1>⚡ MYB FF TOPUP</h1>
+<p>NEPAL GAMING TOPUP STORE 🇳🇵</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>🔥 Why Choose Us?</h2>
+<div class="info">
+<div>⚡<br>Fast Delivery</div>
+<div>🛡️<br>Safe Order</div>
+<div>🇳🇵<br>Nepal Payment</div>
+</div>
+</div>
+
+<div class="card">
+<h2>💎 Choose Your Diamonds</h2>
+<div class="grid" id="diamonds"></div>
+</div>
+
+<div class="card">
+<h2>👑 Membership Packages</h2>
+<div class="grid" id="members"></div>
+</div>
+
+<div class="card">
+<h2>👤 User Information</h2>
+<input id="player" placeholder="Enter Free Fire Player ID">
+<input id="phone" placeholder="Enter Phone Number">
+<p>Selected: <b id="selected">25 Diamonds</b></p>
+<h2 id="price">Rs. 33</h2>
+<button class="yellow" onclick="placeOrder()">BUY NOW</button>
+<p id="result"></p>
+</div>
+
+<div class="card">
+<h2>📦 Order History</h2>
+<div id="history">No orders yet.</div>
+</div>
+
+<div class="card">
+<h2>👑 Admin Dashboard (Demo)</h2>
+<p>Total Orders: <b id="total">0</b></p>
+<div id="admin"></div>
+</div>
+
+</div>
+
+<footer>
+MYB FF TOPUP © 2026<br>
+Made in Nepal ❤️
+</footer>
+
+<script>
+const diamonds=[
+["25 Diamonds",33],["50 Diamonds",57],
+["75 Diamonds",90],["100 Diamonds",105],
+["115 Diamonds",109],["125 Diamonds",138],
+["150 Diamonds",162],["200 Diamonds",204],
+["240 Diamonds",219],["290 Diamonds",280],
+["355 Diamonds",328],["405 Diamonds",404],
+["480 Diamonds",437],["505 Diamonds",485]
+];
+
+const memberships=[
+["Weekly Membership",219],
+["Monthly Membership",1093],
+["Super VIP Membership",1302],
+["Super Membership",2185]
+];
+
+let selected=diamonds[0];
+let orders=JSON.parse(localStorage.getItem("mybOrders")||"[]");
+
+function makeCards(data,id){
+document.getElementById(id).innerHTML=data.map((p,i)=>
+`<div class="item ${id==="diamonds"&&i===0?"active":""}" onclick="choose('${id}',${i})">
+${p[0]} 💎
+<b>Rs. ${p[1]}</b>
+<small>5% OFF</small>
+</div>`).join("");
+}
+
+function choose(id,i){
+let data=id==="diamonds"?diamonds:memberships;
+selected=data[i];
+document.querySelectorAll(".item").forEach(x=>x.classList.remove("active"));
+event.currentTarget.classList.add("active");
+document.getElementById("selected").innerText=selected[0];
+document.getElementById("price").innerText="Rs. "+selected[1];
+}
+
+function placeOrder(){
+let player=document.getElementById("player").value.trim();
+let phone=document.getElementById("phone").value.trim();
+
+if(!player||!phone){
+alert("Please enter Player ID and phone number");
+return;
+}
+
+let order={
+id:Date.now(),
+player:player,
+phone:phone,
+pack:selected[0],
+price:selected[1]
+};
+
+orders.push(order);
+localStorage.setItem("mybOrders",JSON.stringify(orders));
+document.getElementById("result").innerText="Demo order saved!";
+showOrders();
+}
+
+function showOrders(){
+document.getElementById("total").innerText=orders.length;
+document.getElementById("history").innerHTML=
+orders.map(o=>`<p>#${o.id}<br>${o.pack} - Rs.${o.price}<br>Player: ${o.player}<br>Pending (Demo)</p>`).join("")||"No orders yet.";
+document.getElementById("admin").innerHTML=
+orders.map(o=>`<p>${o.pack} | Rs.${o.price}<br>Player ID: ${o.player}<br>Phone: ${o.phone}</p>`).join("");
+}
+
+makeCards(diamonds,"diamonds");
+makeCards(memberships,"members");
+showOrders();
+</script>
+<div class="card" style="text-align:center">
+  <h2>💚 eSewa Payment</h2>
+  <p>Scan QR to Pay</p>
+  <img src="qr.png"
+       style="width:250px;max-width:100%">
+  <h3>Prabesh Rajbahak</h3>
+  <p>Send payment screenshot after payment.</p>
+</div>
+</body>
+  </html>
