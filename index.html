@@ -2,199 +2,312 @@
 <html lang="en">
 <head>
   <meta name="google-site-verification" content="S7L8eDFAkg77i6i5PIVN-03RtM92phRVghmHUIxzcNg" />
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MYB FF TOPUP Nepal</title>
-<style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#0b0e19;color:#fff;font-family:Arial,sans-serif}
-header{padding:20px;background:#151a29;text-align:center;border-bottom:2px solid #08bdf5}
-header h1{color:#08c5ff;margin:5px}
-header p{color:#aaa;margin:5px}
-.container{max-width:650px;margin:auto;padding:15px}
-.card{background:#171c2b;border:1px solid #30384b;border-radius:20px;padding:17px;margin:16px 0}
-h2{font-size:21px;color:#08c5ff}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.item{background:#151a27;border:1px solid #303849;border-radius:17px;padding:13px 9px;cursor:pointer;min-height:112px}
-.item.active{border:2px solid #09bdf3;background:#102b3b}
-.item b{display:block;color:#13bdf5;margin-top:12px;font-size:17px}
-.item small{color:#35c9a2}
-.old{text-decoration:line-through;color:#888;font-size:12px}
-input,select{width:100%;padding:15px;margin:9px 0;background:#0d1321;border:1px solid #384258;border-radius:10px;color:white}
-button{padding:15px;border:0;border-radius:10px;background:#08bdf5;color:#07111b;font-weight:bold;width:100%;margin-top:10px;font-size:16px;cursor:pointer}
-.info{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.info div{background:#202638;padding:14px 5px;text-align:center;border-radius:12px;font-size:12px}
-.yellow{background:#ffca05;color:#111}
-.whatsapp-btn{display:block;padding:15px;border-radius:10px;background:#25D366;color:#fff;font-weight:bold;text-decoration:none;margin-top:12px;font-size:16px}
-.notice-box{background:#102b3b;border:1px solid #35c9a2;border-radius:12px;padding:12px;margin-top:14px;color:#e6fff7;font-size:14px;line-height:1.6}
-#result{color:#38dca5}
-#qrBox{display:none;text-align:center;border:2px solid #35c9a2}
-footer{text-align:center;color:#888;padding:25px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MYB FF TOPUP Nepal - Bangladesh Server</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #0b0e19; color: #fff; font-family: 'Segoe UI', Arial, sans-serif; }
+    header { padding: 22px 15px; background: linear-gradient(180deg, #182036 0%, #151a29 100%); text-align: center; border-bottom: 2px solid #08bdf5; }
+    header h1 { color: #08c5ff; margin: 0 0 6px; font-size: 26px; letter-spacing: 0.5px; }
+    header p { color: #ccc; margin: 4px 0; font-size: 14px; }
+    .server-badge { display: inline-block; background: #ff3b3b; color: #fff; font-weight: bold; font-size: 12px; padding: 4px 12px; border-radius: 20px; margin-top: 6px; letter-spacing: 0.5px; }
+    
+    .container { max-width: 680px; margin: auto; padding: 15px; }
+    .card { background: #171c2b; border: 1px solid #2b3347; border-radius: 18px; padding: 18px; margin: 16px 0; box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
+    h2 { font-size: 19px; color: #08c5ff; margin-top: 0; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    
+    .info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .info div { background: #202638; padding: 14px 6px; text-align: center; border-radius: 12px; font-size: 13px; border: 1px solid #2e3750; line-height: 1.4; }
+    .info span { font-size: 20px; display: block; margin-bottom: 4px; }
+    
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 420px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    
+    .item { background: #131824; border: 1px solid #2d364d; border-radius: 14px; padding: 12px 10px; cursor: pointer; transition: all 0.15s ease; position: relative; }
+    .item:hover { border-color: #08bdf5; transform: translateY(-2px); }
+    .item.active { border: 2px solid #09bdf3; background: #102b3b; box-shadow: 0 0 12px rgba(8, 189, 245, 0.25); }
+    .item .title { font-size: 14px; font-weight: 600; color: #eef2ff; }
+    .item b { display: block; color: #13bdf5; margin-top: 8px; font-size: 16px; }
+    .item small { color: #35c9a2; font-weight: bold; font-size: 11px; }
+    .old { text-decoration: line-through; color: #7b849b; font-size: 12px; margin-left: 4px; font-weight: normal; }
+    
+    input[type="number"], input[type="tel"] { width: 100%; padding: 14px; margin: 8px 0; background: #0d1321; border: 1px solid #384258; border-radius: 10px; color: white; font-size: 15px; outline: none; }
+    input:focus { border-color: #08bdf5; }
+
+    .checkbox-wrap { display: flex; align-items: center; gap: 10px; margin: 10px 0 4px; font-size: 13px; color: #cbd5e1; cursor: pointer; }
+    .checkbox-wrap input { width: 18px; height: 18px; accent-color: #08bdf5; cursor: pointer; }
+    
+    .summary-bar { background: #0d1321; padding: 14px; border-radius: 12px; margin: 12px 0; border: 1px dashed #384258; display: flex; justify-content: space-between; align-items: center; }
+    .summary-bar span { color: #aaa; font-size: 14px; }
+    .summary-bar b { color: #fff; font-size: 15px; display: block; margin-top: 2px; }
+    .summary-bar .total-price { color: #ffca05; font-size: 22px; font-weight: bold; }
+    
+    button { padding: 15px; border: 0; border-radius: 10px; background: #08bdf5; color: #07111b; font-weight: bold; width: 100%; margin-top: 8px; font-size: 16px; cursor: pointer; transition: 0.2s; }
+    button:hover { opacity: 0.92; }
+    .yellow { background: #ffca05; color: #111; }
+    .btn-small { padding: 6px 12px; font-size: 12px; width: auto; background: #262e42; color: #ccc; margin-top: 0; }
+    .copy-btn { display: inline-block; padding: 4px 10px; font-size: 12px; background: #1e293b; color: #38dca5; border: 1px solid #35c9a2; border-radius: 6px; margin-left: 6px; width: auto; cursor: pointer; }
+    
+    .whatsapp-btn { display: block; padding: 15px; border-radius: 10px; background: #25D366; color: #fff; font-weight: bold; text-decoration: none; margin-top: 14px; font-size: 16px; transition: 0.2s; }
+    .whatsapp-btn:hover { background: #20bd5a; }
+    
+    .notice-box { background: #102b3b; border: 1px solid #35c9a2; border-radius: 12px; padding: 14px; margin-top: 14px; color: #e6fff7; font-size: 14px; line-height: 1.6; text-align: left; }
+    #result { color: #38dca5; font-size: 14px; margin-top: 10px; font-weight: 500; }
+    #qrBox { display: none; text-align: center; border: 2px solid #35c9a2; background: #131c2b; }
+    
+    .order-item { background: #111623; border: 1px solid #283147; border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 13px; line-height: 1.5; }
+    .order-item:last-child { margin-bottom: 0; }
+    .badge-pending { background: rgba(255, 202, 5, 0.15); color: #ffca05; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; }
+    
+    footer { text-align: center; color: #888; padding: 25px; font-size: 13px; line-height: 1.6; }
+  </style>
 </head>
 <body>
 
 <header>
-<h1>⚡ MYB FF TOPUP</h1>
-<p>NEPAL GAMING TOPUP STORE 🇳🇵</p>
+  <h1>⚡ MYB FF TOPUP</h1>
+  <p>NEPAL GAMING TOPUP STORE 🇳🇵 • UID TOPUP</p>
+  <div class="server-badge">🇧🇩 BANGLADESH SERVER ONLY</div>
 </header>
 
 <div class="container">
 
-<div class="card">
-<h2>🔥 Why Choose Us?</h2>
-<div class="info">
-<div>⚡<br>Fast Delivery</div>
-<div>🛡️<br>Safe Order</div>
-<div>🇳🇵<br>Nepal Payment</div>
-</div>
-</div>
-
-<div class="card">
-<h2>💎 Choose Your Diamonds</h2>
-<div class="grid" id="diamonds"></div>
-</div>
-
-<div class="card">
-<h2>👑 Membership Packages</h2>
-<div class="grid" id="members"></div>
-</div>
-
-<div class="card">
-<h2>👤 User Information</h2>
-<input id="player" placeholder="Enter Free Fire Player ID">
-<input id="phone" placeholder="Enter Phone Number">
-<p>Selected: <b id="selected">25 Diamonds</b></p>
-<h2 id="price">Rs. 33</h2>
-<button class="yellow" onclick="placeOrder()">BUY NOW</button>
-<p id="result"></p>
-</div>
-
-<!-- BUY NOW thiche pachhi matra dekhine QR & WhatsApp Card -->
-<div class="card" id="qrBox">
-  <h2>💚 eSewa Payment</h2>
-  <p>Amount to Pay: <b id="qrAmount">Rs. 33</b></p>
-  <p>Scan this QR code to pay</p>
-
-  <img src="Messenger_creation_C0F4FAAB-EA1D-462E-9DDD-818AD55F4003.jpeg"
-       alt="Prabesh Rajbahak eSewa QR"
-       style="width:250px;max-width:100%;border-radius:12px">
-
-  <h3>Prabesh Rajbahak</h3>
-  <p>eSewa / WhatsApp Number: <b>9824291003</b></p>
-
-  <div class="notice-box">
-    📸 <b>Payment गरेपछि QR payment को screenshot WhatsApp (9824291003) मा पठाउनुहोस्।</b><br>
-    ⏳ <b>At least wait for 24 hours. Thank you!</b>
+  <div class="card">
+    <h2>🔥 Why Choose Us?</h2>
+    <div class="info">
+      <div><span>⚡</span><b>2–3 Mins</b><br>Fast Delivery</div>
+      <div><span>🛡️</span><b>100% Safe</b><br>Via UID Only</div>
+      <div><span>💚</span><b>eSewa Pay</b><br>Trusted Nepal</div>
+    </div>
   </div>
 
-  <a id="waLink" class="whatsapp-btn" href="https://wa.me/9779824291003" target="_blank">
-    📲 Send Payment Screenshot on WhatsApp
-  </a>
-</div>
+  <div class="card">
+    <h2>💎 Diamond Top-Up (UID)</h2>
+    <div class="grid" id="diamonds"></div>
+  </div>
 
-<div class="card">
-<h2>📦 Order History</h2>
-<div id="history">No orders yet.</div>
-</div>
+  <div class="card">
+    <h2>👑 Membership Packages (UID)</h2>
+    <div class="grid" id="members"></div>
+  </div>
 
-<div class="card">
-<h2>👑 Admin Dashboard (Demo)</h2>
-<p>Total Orders: <b id="total">0</b></p>
-<div id="admin"></div>
-</div>
+  <div class="card">
+    <h2>🎖️ Evo Access / E-Badge (UID)</h2>
+    <div class="grid" id="ebadges"></div>
+  </div>
+
+  <div class="card">
+    <h2>👤 Player Details</h2>
+    <input id="player" type="number" placeholder="Enter Free Fire UID (Bangladesh Server)">
+    <input id="phone" type="tel" placeholder="Enter Your WhatsApp / Phone Number">
+    
+    <label class="checkbox-wrap">
+      <input type="checkbox" id="bdConfirm" checked>
+      <span>I confirm my Free Fire UID is on the <b>Bangladesh Server</b>.</span>
+    </label>
+
+    <div class="summary-bar">
+      <div>
+        <span>Selected Package:</span>
+        <b id="selected">25 Diamonds</b>
+      </div>
+      <div class="total-price" id="price">Rs. 34</div>
+    </div>
+
+    <button class="yellow" onclick="placeOrder()">BUY NOW</button>
+    <p id="result"></p>
+  </div>
+
+  <!-- Payment QR & WhatsApp Section -->
+  <div class="card" id="qrBox">
+    <h2>💚 eSewa Payment</h2>
+    <p style="margin: 4px 0;">Amount to Pay: <b id="qrAmount" style="color:#ffca05; font-size: 20px;">Rs. 34</b></p>
+    <p style="color:#aaa; font-size: 13px; margin-top: 2px;">Scan QR or send money directly to eSewa ID</p>
+
+    <img src="Messenger_creation_C0F4FAAB-EA1D-462E-9DDD-818AD55F4003.jpeg"
+         alt="Prabesh Rajbahak eSewa QR"
+         style="width:240px;max-width:100%;border-radius:12px;border:3px solid #fff;margin:8px 0;">
+
+    <h3 style="margin: 8px 0 4px;">Prabesh Rajbahak</h3>
+    <p style="margin: 0; font-size: 15px;">
+      eSewa / WhatsApp: <b style="color:#38dca5;" id="esewaNum">9824291003</b>
+      <button type="button" class="copy-btn" onclick="copyNumber()">Copy</button>
+    </p>
+
+    <div class="notice-box">
+      📸 <b>Payment गरेपछि screenshot WhatsApp (9824291003) मा पठाउनुहोस्।</b><br>
+      ⚡ <b>Delivery Time: 2–3 minutes</b> (Max up to 24 hrs during server maintenance).
+    </div>
+
+    <a id="waLink" class="whatsapp-btn" href="https://wa.me/9779824291003" target="_blank">
+      📲 Send Payment Screenshot on WhatsApp
+    </a>
+  </div>
+
+  <div class="card">
+    <h2 style="justify-content: space-between;">
+      <span>📦 Your Order History</span>
+      <button class="btn-small" onclick="clearOrders()">Clear</button>
+    </h2>
+    <div id="history">No orders yet.</div>
+  </div>
+
+  <div class="card">
+    <h2>👑 Admin Dashboard (Local)</h2>
+    <p style="margin-top:0;">Total Orders: <b id="total" style="color:#08c5ff;">0</b></p>
+    <div id="admin"></div>
+  </div>
 
 </div>
 
 <footer>
-MYB FF TOPUP © 2026<br>
-Made in Nepal ❤️
+  <b>MYB FF TOPUP © 2026</b><br>
+  Secured, Trusted & Affordable • Made in Nepal ❤️
 </footer>
 
 <script>
-const diamonds=[
-["25 Diamonds",33],["50 Diamonds",57],
-["75 Diamonds",90],["100 Diamonds",105],
-["115 Diamonds",109],["125 Diamonds",138],
-["150 Diamonds",162],["200 Diamonds",204],
-["240 Diamonds",219],["290 Diamonds",280],
-["355 Diamonds",328],["405 Diamonds",404],
-["480 Diamonds",437],["505 Diamonds",485]
+// Prices increased by 12% from base rates
+const diamonds = [
+  ["25 Diamonds", 34], ["50 Diamonds", 56],
+  ["115 Diamonds", 112], ["240 Diamonds", 224],
+  ["355 Diamonds", 336], ["480 Diamonds", 448],
+  ["610 Diamonds", 560], ["725 Diamonds", 672],
+  ["850 Diamonds", 784], ["965 Diamonds", 896],
+  ["1090 Diamonds", 1008], ["1240 Diamonds", 1120],
+  ["1480 Diamonds", 1344], ["1595 Diamonds", 1456],
+  ["1720 Diamonds", 1568], ["1850 Diamonds", 1680],
+  ["1965 Diamonds", 1792], ["2090 Diamonds", 1904],
+  ["2530 Diamonds", 2240], ["3140 Diamonds", 2800],
+  ["3770 Diamonds", 3360], ["5060 Diamonds", 4480],
+  ["10120 Diamonds", 8960], ["20420 Diamonds", 17920]
 ];
 
-const memberships=[
-["Weekly Membership",219],
-["Monthly Membership",1093],
-["Super VIP Membership",1302],
-["Super Membership",2185]
+const memberships = [
+  ["Weekly Lite (100💎)", 84],
+  ["Weekly (445💎)", 224],
+  ["Monthly (2500💎)", 1120]
 ];
 
-let selected=diamonds[0];
-let orders=JSON.parse(localStorage.getItem("mybOrders")||"[]");
+const ebadges = [
+  ["E-Badge 3 Days", 129],
+  ["E-Badge 7 Days", 185],
+  ["E-Badge 30 Days", 448]
+];
 
-function makeCards(data,id){
-document.getElementById(id).innerHTML=data.map((p,i)=>
-`<div class="item ${id==="diamonds"&&i===0?"active":""}" onclick="choose('${id}',${i},this)">
-${p[0]} 💎
-<b>Rs. ${p[1]}</b>
-<small>5% OFF</small>
-</div>`).join("");
+let selected = diamonds[0];
+let orders = JSON.parse(localStorage.getItem("mybOrders") || "[]");
+
+function makeCards(data, id) {
+  document.getElementById(id).innerHTML = data.map((p, i) => {
+    let oldPrice = Math.round(p[1] * 1.1);
+    return `<div class="item ${id === "diamonds" && i === 0 ? "active" : ""}" onclick="choose('${id}', ${i}, this)">
+      <div class="title">${p[0]}</div>
+      <b>Rs. ${p[1]} <span class="old">Rs.${oldPrice}</span></b>
+      <small>⚡ 2-3 Min UID</small>
+    </div>`;
+  }).join("");
 }
 
-function choose(id,i,el){
-let data=id==="diamonds"?diamonds:memberships;
-selected=data[i];
-document.querySelectorAll(".item").forEach(x=>x.classList.remove("active"));
-if(el) el.classList.add("active");
-document.getElementById("selected").innerText=selected[0];
-document.getElementById("price").innerText="Rs. "+selected[1];
-document.getElementById("qrAmount").innerText="Rs. "+selected[1];
+function choose(id, i, el) {
+  let data = id === "diamonds" ? diamonds : (id === "members" ? memberships : ebadges);
+  selected = data[i];
+  document.querySelectorAll(".item").forEach(x => x.classList.remove("active"));
+  if (el) el.classList.add("active");
+  document.getElementById("selected").innerText = selected[0];
+  document.getElementById("price").innerText = "Rs. " + selected[1];
+  document.getElementById("qrAmount").innerText = "Rs. " + selected[1];
 }
 
-function placeOrder(){
-let player=document.getElementById("player").value.trim();
-let phone=document.getElementById("phone").value.trim();
-
-if(!player||!phone){
-alert("Please enter Player ID and phone number");
-return;
+function copyNumber() {
+  navigator.clipboard.writeText("9824291003");
+  const btn = document.querySelector(".copy-btn");
+  btn.innerText = "Copied!";
+  setTimeout(() => { btn.innerText = "Copy"; }, 2000);
 }
 
-let order={
-id:Date.now(),
-player:player,
-phone:phone,
-pack:selected[0],
-price:selected[1]
-};
+function placeOrder() {
+  let player = document.getElementById("player").value.trim();
+  let phone = document.getElementById("phone").value.trim();
+  let bdConfirm = document.getElementById("bdConfirm").checked;
 
-orders.push(order);
-localStorage.setItem("mybOrders",JSON.stringify(orders));
-document.getElementById("result").innerText="Order saved! Payment garepachhi screenshot WhatsApp ma pathaunuhola. At least wait for 24 hours. Thank you!";
+  if (!player || player.length < 5) {
+    alert("Please enter a valid Free Fire Player UID!");
+    return;
+  }
+  if (!phone || phone.length < 7) {
+    alert("Please enter a valid Phone / WhatsApp number!");
+    return;
+  }
+  if (!bdConfirm) {
+    alert("Please confirm that your UID is on the Bangladesh Server!");
+    return;
+  }
 
-document.getElementById("qrAmount").innerText="Rs. "+selected[1];
+  let order = {
+    id: Math.floor(100000 + Math.random() * 900000),
+    time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    player: player,
+    phone: phone,
+    pack: selected[0],
+    price: selected[1]
+  };
 
-let msg=`Hello MYB FF TOPUP! Maile payment gareko chhu.%0AOrder ID: #${order.id}%0APackage: ${selected[0]}%0AAmount: Rs. ${selected[1]}%0APlayer ID: ${player}%0APhone: ${phone}`;
-document.getElementById("waLink").href=`https://wa.me/9779824291003?text=${msg}`;
+  orders.unshift(order);
+  localStorage.setItem("mybOrders", JSON.stringify(orders));
+  document.getElementById("result").innerText = "✅ Order #" + order.id + " created! Complete eSewa payment below & send screenshot on WhatsApp.";
+  document.getElementById("qrAmount").innerText = "Rs. " + selected[1];
 
-let qrBox=document.getElementById("qrBox");
-qrBox.style.display="block";
-qrBox.scrollIntoView({behavior:"smooth",block:"center"});
+  let msg = `Hello MYB FF TOPUP! Maile eSewa payment gareko chhu.%0A` +
+            `🆔 Order ID: #${order.id}%0A` +
+            `💎 Package: ${selected[0]}%0A` +
+            `💰 Amount: Rs. ${selected[1]}%0A` +
+            `🎮 Player UID (BD): ${player}%0A` +
+            `📞 Phone: ${phone}`;
 
-showOrders();
+  document.getElementById("waLink").href = `https://wa.me/9779824291003?text=${msg}`;
+
+  let qrBox = document.getElementById("qrBox");
+  qrBox.style.display = "block";
+  qrBox.scrollIntoView({ behavior: "smooth", block: "center" });
+
+  showOrders();
 }
 
-function showOrders(){
-document.getElementById("total").innerText=orders.length;
-document.getElementById("history").innerHTML=
-orders.map(o=>`<p>#${o.id}<br>${o.pack} - Rs.${o.price}<br>Player: ${o.player}<br>Pending (At least wait for 24 hours)</p>`).join("")||"No orders yet.";
-document.getElementById("admin").innerHTML=
-orders.map(o=>`<p>${o.pack} | Rs.${o.price}<br>Player ID: ${o.player}<br>Phone: ${o.phone}</p>`).join("");
+function showOrders() {
+  document.getElementById("total").innerText = orders.length;
+  
+  document.getElementById("history").innerHTML = orders.map(o => `
+    <div class="order-item">
+      <div style="display:flex;justify-content:space-between;">
+        <b>#${o.id} • ${o.pack}</b>
+        <span class="badge-pending">Pending Screenshot</span>
+      </div>
+      <div>Amount: <b style="color:#38dca5;">Rs. ${o.price}</b> | UID: <b>${o.player}</b></div>
+      <div style="color:#888;font-size:12px;">Time: ${o.time || 'Today'} • Delivery: 2-3 mins after payment</div>
+    </div>
+  `).join("") || "No orders yet.";
+
+  document.getElementById("admin").innerHTML = orders.map(o => `
+    <div class="order-item">
+      <b>#${o.id}</b> | ${o.pack} — <b style="color:#ffca05;">Rs. ${o.price}</b><br>
+      🎮 UID: <b>${o.player}</b> | 📞 Phone: <b>${o.phone}</b>
+    </div>
+  `).join("") || "<p style='color:#888;font-size:13px;'>No orders recorded.</p>";
 }
 
-makeCards(diamonds,"diamonds");
-makeCards(memberships,"members");
+function clearOrders() {
+  if (confirm("Clear local order history?")) {
+    orders = [];
+    localStorage.removeItem("mybOrders");
+    showOrders();
+  }
+}
+
+makeCards(diamonds, "diamonds");
+makeCards(memberships, "members");
+makeCards(ebadges, "ebadges");
 showOrders();
 </script>
 </body>
